@@ -6,6 +6,7 @@ import (
 
 	"minimal.com/tui-counter/internal/controller"
 	"minimal.com/tui-counter/internal/io"
+	"minimal.com/tui-counter/internal/model"
 )
 
 type Application struct {
@@ -21,7 +22,10 @@ func NewApplication() (*Application, error) {
 		return nil, termErr
 
 	}
-	controller := controller.NewController(term)
+
+	repository := model.NewMemoryRepository()
+	service := model.NewCountService(repository)
+	controller := controller.NewController(term, service)
 
 	return &Application{
 		controller: controller,
