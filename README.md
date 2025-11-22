@@ -7,7 +7,7 @@
 
 - [x] 디렉토리 틀 구성
 - [x] io 추상화 레이어 구현, terminal input, output
-- [ ] controller 구현 및 model, view prototyping
+- [x] controller 및 main app 간단 연동
 - [ ] model 정의, repository, service 이용
 - [ ] view 정의
 - [ ] mvc 연동
