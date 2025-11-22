@@ -1,4 +1,4 @@
-package terminal
+package io
 
 import "fmt"
 
@@ -57,12 +57,12 @@ func (t *Terminal) MoveCursorTo(row, col int) error {
 }
 
 func (t *Terminal) HideCursor() error {
-	_, err := t.out.Write([]byte(AltScreenOff))
+	_, err := t.out.Write([]byte(CursorHide))
 	return err
 }
 
 func (t *Terminal) ShowCursor() error {
-	_, err := t.out.Write([]byte(AltScreenOff))
+	_, err := t.out.Write([]byte(CursorShow))
 	return err
 }
 

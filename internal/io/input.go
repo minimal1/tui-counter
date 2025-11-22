@@ -1,4 +1,4 @@
-package terminal
+package io
 
 import (
 	"fmt"

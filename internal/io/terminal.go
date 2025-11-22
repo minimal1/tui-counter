@@ -1,4 +1,4 @@
-package terminal
+package io
 
 import (
 	"os"
@@ -52,6 +52,14 @@ func (t *Terminal) DisableRawMode() error {
 
 func (t *Terminal) Cleanup() error {
 	if err := t.DisableRawMode(); err != nil {
+		return err
+	}
+
+	if err := t.ExitAltScreen(); err != nil {
+		return err
+	}
+
+	if err := t.ShowCursor(); err != nil {
 		return err
 	}
 
