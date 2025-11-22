@@ -5,8 +5,8 @@
 
 ## TODO
 
-- [ ] 디렉토리 틀 구성
-- [ ] io 추상화 레이어 구현, terminal input, output
+- [x] 디렉토리 틀 구성
+- [x] io 추상화 레이어 구현, terminal input, output
 - [ ] controller 구현 및 model, view prototyping
 - [ ] model 정의, repository, service 이용
 - [ ] view 정의
