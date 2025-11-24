@@ -1,14 +1,13 @@
 package controller
 
 import (
-	"fmt"
-
 	"minimal.com/tui-counter/internal/io"
 )
 
 type Controller struct {
 	terminal *io.Terminal
 	service  Service
+	view     View
 }
 
 type Service interface {
@@ -18,10 +17,19 @@ type Service interface {
 	ResetCount() error
 }
 
-func NewController(t *io.Terminal, s Service) *Controller {
-	controller := Controller{terminal: t, service: s}
+type View interface {
+	Render(value int) error
+}
+
+func NewController(t *io.Terminal, s Service, v View) *Controller {
+	controller := Controller{terminal: t, service: s, view: v}
 
 	return &controller
+}
+
+func (c *Controller) Init() {
+	count := c.service.CurrentCount()
+	c.view.Render(count)
 }
 
 func (c *Controller) Control(event io.KeyPressEvent) {
@@ -48,19 +56,15 @@ func (c *Controller) controlRune(r rune) {
 func (c *Controller) plusCount() {
 	c.service.UpCount()
 	count := c.service.CurrentCount()
-	c.write(fmt.Sprintf("Count: %d", count))
+	c.view.Render(count)
 }
 func (c *Controller) minusCount() {
 	c.service.DownCount()
 	count := c.service.CurrentCount()
-	c.write(fmt.Sprintf("Count: %d", count))
+	c.view.Render(count)
 }
 func (c *Controller) resetCount() {
 	c.service.ResetCount()
 	count := c.service.CurrentCount()
-	c.write(fmt.Sprintf("Count: %d", count))
-}
-func (c *Controller) write(text string) {
-	c.terminal.ClearScreen()
-	c.terminal.WriteColoredAt(1, 1, text, io.ColorRed)
+	c.view.Render(count)
 }
