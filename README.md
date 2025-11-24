@@ -9,8 +9,8 @@
 - [x] io 추상화 레이어 구현, terminal input, output
 - [x] controller 및 main app 간단 연동
 - [x] model 정의, repository, service 이용
-- [ ] view 정의
-- [ ] mvc 연동
+- [x] view 정의
+- [x] mvc 연동
 
 ## Question
 
