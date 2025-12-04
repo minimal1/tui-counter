@@ -12,11 +12,9 @@ type CountService struct {
 }
 
 func NewCountService(repository Repository) *CountService {
-	service := CountService{
+	return &CountService{
 		repository: repository,
 	}
-
-	return &service
 }
 
 func (cs *CountService) CurrentCount() (int, error) {

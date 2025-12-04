@@ -24,9 +24,7 @@ type View interface {
 }
 
 func NewController(s Service, v View) *Controller {
-	controller := Controller{service: s, view: v}
-
-	return &controller
+	return &Controller{service: s, view: v}
 }
 
 func (c *Controller) Init() error {

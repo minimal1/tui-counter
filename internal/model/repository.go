@@ -5,11 +5,9 @@ type MemoryRepository struct {
 }
 
 func NewMemoryRepository() *MemoryRepository {
-	repository := MemoryRepository{
+	return &MemoryRepository{
 		value: 0,
 	}
-
-	return &repository
 }
 
 func (mr *MemoryRepository) Get() (int, error) {

@@ -19,12 +19,10 @@ func NewTerminal() (*Terminal, error) {
 		return nil, err
 	}
 
-	newTerminal := &Terminal{
+	return &Terminal{
 		in:  tty,
 		out: tty,
-	}
-
-	return newTerminal, nil
+	}, nil
 }
 
 func (t *Terminal) EnableRawMode() error {
