@@ -5,9 +5,8 @@ import (
 )
 
 type Controller struct {
-	terminal *io.Terminal
-	service  Service
-	view     View
+	service Service
+	view    View
 }
 
 type Service interface {
@@ -21,8 +20,8 @@ type View interface {
 	Render(value int) error
 }
 
-func NewController(t *io.Terminal, s Service, v View) *Controller {
-	controller := Controller{terminal: t, service: s, view: v}
+func NewController(s Service, v View) *Controller {
+	controller := Controller{service: s, view: v}
 
 	return &controller
 }
