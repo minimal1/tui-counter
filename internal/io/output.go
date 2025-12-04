@@ -15,8 +15,8 @@ const (
 	CursorTo   = "\x1b[%d;%dH"
 
 	// 대체 스크린
-	AltScreenOn  = "\x1b[?1049l"
-	AltScreenOff = "\x1b[?1049h"
+	AltScreenOn  = "\x1b[?1049h"
+	AltScreenOff = "\x1b[?1049l"
 )
 
 func (t *Terminal) ClearScreen() error {
@@ -89,7 +89,7 @@ func (t *Terminal) WriteColored(text string, color Color) error {
 
 func (t *Terminal) WriteColoredAt(row, col int, text string, color Color) error {
 	if err := t.MoveCursorTo(row, col); err != nil {
-		return nil
+		return err
 	}
 
 	return t.WriteColored(text, color)
