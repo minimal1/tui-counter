@@ -17,11 +17,24 @@ func NewCounterView(t *io.Terminal) *CounterView {
 }
 
 func (cv *CounterView) Render(value int) error {
-	err := cv.terminal.ClearScreen()
+	if err := cv.clearLine(1, 1); err != nil {
+		return err
+	}
+
+	return cv.terminal.WriteColoredAt(1, 1, fmt.Sprintf("- [%d] +", value), io.ColorWhite)
+}
+
+func (cv *CounterView) RenderError(err error) {
+	cv.clearLine(3, 1)
+	cv.terminal.WriteColoredAt(3, 1, fmt.Sprintf("[ERR] %v", err), io.ColorRed)
+}
+
+func (cv *CounterView) clearLine(row int, col int) error {
+	err := cv.terminal.MoveCursorTo(row, col)
 
 	if err != nil {
 		return err
 	}
 
-	return cv.terminal.WriteColoredAt(1, 1, fmt.Sprintf("- [%d] +", value), io.ColorRed)
+	return cv.terminal.ClearLine()
 }

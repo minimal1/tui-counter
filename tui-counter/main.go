@@ -27,7 +27,7 @@ func NewApplication() (*Application, error) {
 	repository := model.NewMemoryRepository()
 	service := model.NewCountService(repository)
 	view := view.NewCounterView(term)
-	controller := controller.NewController(term, service, view)
+	controller := controller.NewController(service, view)
 
 	return &Application{
 		controller: controller,
@@ -52,7 +52,9 @@ func (app *Application) Run() error {
 		return err
 	}
 
-	app.controller.Init()
+	if err := app.controller.Init(); err != nil {
+		return err
+	}
 
 	app.running = true
 

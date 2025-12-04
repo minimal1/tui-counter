@@ -19,26 +19,18 @@ func NewCountService(repository Repository) *CountService {
 	return &service
 }
 
-func (cs *CountService) CurrentCount() int {
-	count, _ := cs.repository.Get()
-
-	return count
+func (cs *CountService) CurrentCount() (int, error) {
+	return cs.repository.Get()
 }
 
 func (cs *CountService) UpCount() error {
-	cs.repository.Increment()
-
-	return nil
+	return cs.repository.Increment()
 }
 
 func (cs *CountService) DownCount() error {
-	cs.repository.Decrement()
-
-	return nil
+	return cs.repository.Decrement()
 }
 
 func (cs *CountService) ResetCount() error {
-	cs.repository.Reset()
-
-	return nil
+	return cs.repository.Reset()
 }

@@ -1,6 +1,8 @@
 package controller
 
 import (
+	"fmt"
+
 	"minimal.com/tui-counter/internal/io"
 )
 
@@ -10,7 +12,7 @@ type Controller struct {
 }
 
 type Service interface {
-	CurrentCount() int
+	CurrentCount() (int, error)
 	UpCount() error
 	DownCount() error
 	ResetCount() error
@@ -18,6 +20,7 @@ type Service interface {
 
 type View interface {
 	Render(value int) error
+	RenderError(err error)
 }
 
 func NewController(s Service, v View) *Controller {
@@ -26,44 +29,79 @@ func NewController(s Service, v View) *Controller {
 	return &controller
 }
 
-func (c *Controller) Init() {
-	count := c.service.CurrentCount()
-	c.view.Render(count)
+func (c *Controller) Init() error {
+	count, err := c.service.CurrentCount()
+	if err != nil {
+		return err
+	}
+
+	return c.view.Render(count)
 }
 
 func (c *Controller) Control(event io.KeyPressEvent) {
+	var err error = nil
+
 	if event.Rune != 0 {
-		c.controlRune(event.Rune)
+		err = c.controlRune(event.Rune)
 	}
 
 	switch event.Key {
 	case io.KeyPlus:
-		c.plusCount()
+		err = c.plusCount()
 	case io.KeyMinus:
-		c.minusCount()
+		err = c.minusCount()
+	}
+
+	if err != nil {
+		c.view.RenderError(err)
 	}
 }
 
-func (c *Controller) controlRune(r rune) {
+func (c *Controller) controlRune(r rune) error {
 	switch r {
 	case 'r':
-		c.resetCount()
+		return c.resetCount()
 	}
 
+	return fmt.Errorf("Input not supported key: %c", r)
 }
 
-func (c *Controller) plusCount() {
-	c.service.UpCount()
-	count := c.service.CurrentCount()
-	c.view.Render(count)
+func (c *Controller) plusCount() error {
+	err := c.service.UpCount()
+	if err != nil {
+		return err
+	}
+	count, err := c.service.CurrentCount()
+	if err != nil {
+		return err
+	}
+	return c.view.Render(count)
 }
-func (c *Controller) minusCount() {
-	c.service.DownCount()
-	count := c.service.CurrentCount()
-	c.view.Render(count)
+func (c *Controller) minusCount() error {
+	err := c.service.DownCount()
+
+	if err != nil {
+		return err
+	}
+
+	count, err := c.service.CurrentCount()
+
+	if err != nil {
+		return err
+	}
+
+	return c.view.Render(count)
 }
-func (c *Controller) resetCount() {
-	c.service.ResetCount()
-	count := c.service.CurrentCount()
-	c.view.Render(count)
+func (c *Controller) resetCount() error {
+	err := c.service.ResetCount()
+	if err != nil {
+		return err
+	}
+
+	count, err := c.service.CurrentCount()
+	if err != nil {
+		return err
+	}
+
+	return c.view.Render(count)
 }
